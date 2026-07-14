@@ -1,0 +1,33 @@
+{
+  "name": "excercises-pf",
+  "version": "1.24.25",
+  "type": "module",
+  "description": "",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "mocha  --parallel --reporter spec",
+    "test-v1": "mocha test/testTopic1.js --reporter 'utils/MochaGitLabCustomReporter.cjs'",
+    "test-v2": "mocha test/testTopic2.js --reporter 'utils/MochaGitLabCustomReporter.cjs'",
+    "test-v3": "mocha test/testTopic3.js --reporter 'utils/MochaGitLabCustomReporter.cjs'",
+    "test-v4": "mocha test/testTopic4.js --reporter 'utils/MochaGitLabCustomReporter.cjs'",
+    "test-v5": "mocha test/testTopic5.js --reporter 'utils/MochaGitLabCustomReporter.cjs'",
+    "test-v6": "mocha test/testTopic6.js --reporter 'utils/MochaGitLabCustomReporter.cjs'",
+    "test-v7": "mocha test/testTopic7.js --reporter 'utils/MochaGitLabCustomReporter.cjs'",
+    "test-v8": "mocha test/testTopic8.js --reporter 'utils/MochaGitLabCustomReporter.cjs'",
+    "lint": "eslint exercises",
+    "monitor-progress": "node utils/monitor-progress.js"
+  },
+  "author": "(original author Mattias De Wael)",
+  "license": "ISC",
+  "dependencies": {
+    "readline-sync": "^1.4.10",
+    "update": "^0.7.4"
+  },
+  "devDependencies": {
+    "eslint": "^9.9.1",
+    "mocha": "^10.7.3",
+    "mocha-junit-reporter": "^2.2.1"
+  }
+}

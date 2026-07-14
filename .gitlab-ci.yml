@@ -1,0 +1,50 @@
+image: registry.ci.infra.lan:5000/programming-fundamentals:1.0
+
+stages:          # List of stages for jobs, and their order of execution
+  - lint
+  - prep-monitor-progress
+  - unit-tests
+
+lint-test-job:
+  stage: lint    # It can run at the same time as unit-test-job (in parallel).
+  script:
+    - ln -s /ci/node_modules $(pwd) # Link node_modules folder to current directory
+    - npm install # just to be sure
+    - npm run lint
+
+
+prep-monitor-progress-job:
+  stage: prep-monitor-progress
+  script:
+    - wget -O expected-progress.json https://gitlab.ti.howest.be/ti-public/2024-2025/programming-fundamentals/-/raw/main/expected_progress.json
+  artifacts:
+    when: always
+    paths:
+      - expected-progress.json
+
+
+include:
+  - local: test-job-template.yml
+    inputs:
+      topic: "1"
+  - local: test-job-template.yml
+    inputs:
+      topic: "2"
+  - local: test-job-template.yml
+    inputs:
+      topic: "3"
+  - local: test-job-template.yml
+    inputs:
+      topic: "4"
+  - local: test-job-template.yml
+    inputs:
+      topic: "5"
+  - local: test-job-template.yml
+    inputs:
+      topic: "6"
+  - local: test-job-template.yml
+    inputs:
+      topic: "7"
+  - local: test-job-template.yml
+    inputs:
+      topic: "8"

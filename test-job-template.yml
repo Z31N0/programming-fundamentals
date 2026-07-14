@@ -1,0 +1,19 @@
+spec:
+  inputs:
+    topic:
+---
+"test-job-topic-$[[ inputs.topic ]]":
+  stage: unit-tests
+  allow_failure:
+    exit_codes:
+      - 99
+  script:
+    - ln -s /ci/node_modules $(pwd) # Link node_modules folder to current directory
+    - npm install # just to be sure
+    - npm run test-v$[[ inputs.topic ]] || echo "test suite $[[ inputs.topic ]] failed"
+    - npm run monitor-progress -- -topic=$[[ inputs.topic ]]
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - test-results-v$[[ inputs.topic ]].xml
